@@ -1,5 +1,6 @@
 ### EX5 Information Retrieval Using Boolean Model in Python
-### DATE: 
+### DATE: 27.11.26
+
 ### AIM: To implement Information Retrieval Using Boolean Model in Python.
 ### Description:
 <div align = "justify">
@@ -62,7 +63,45 @@ The Boolean model in Information Retrieval (IR) is a fundamental model used for 
         print(list(self.index.keys()))
 
     def boolean_search(self, query):
-        # TYPE YOUR CODE HERE
+        # Normalize query by converting to lowercase and split by logical operators
+          query = query.lower()
+          terms = query.split()
+          
+          # Initialize results with all documents
+          results = set(range(1, len(self.documents_matrix) + 1))
+          
+          # Process AND, OR, and NOT
+          operators = ['and', 'or', 'not']
+          
+          # Handle terms with operators
+          query_terms = []
+          query_operators = []
+
+          for term in terms:
+              if term in operators:
+                  query_operators.append(term)
+              else:
+                  query_terms.append(term)
+          
+          # Process query for 'AND' operation
+          if 'and' in query_operators:
+              for term in query_terms:
+                  if term in self.index:
+                      results = results.intersection(self.index[term])
+          
+          # Process query for 'OR' operation
+          elif 'or' in query_operators:
+              for term in query_terms:
+                  if term in self.index:
+                      results = results.union(self.index[term])
+          
+          # Process query for 'NOT' operation
+          elif 'not' in query_operators:
+              for term in query_terms:
+                  if term in self.index:
+                      results = results.difference(self.index[term])
+          
+          return results
 
 if __name__ == "__main__":
     indexer = BooleanRetrieval()
@@ -89,5 +128,15 @@ if __name__ == "__main__":
 
 
 ### Output:
+### OR : 
+<img width="1506" height="358" alt="image" src="https://github.com/user-attachments/assets/f4c11211-91b1-42e1-83d4-8a1669324c21" />
+
+### AND : 
+<img width="1472" height="366" alt="image" src="https://github.com/user-attachments/assets/c09b6bff-96ad-40af-aa86-2f68f0978266" />
+
+### NOT : 
+<img width="1493" height="379" alt="image" src="https://github.com/user-attachments/assets/1ee84c69-a44e-4545-83f6-04787d71b2d9" />
+
 
 ### Result:
+Implementation of Information Retrieval Using Boolean Model in Python is successfully completed.
